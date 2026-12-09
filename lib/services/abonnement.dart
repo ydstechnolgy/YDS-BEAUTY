@@ -12,7 +12,7 @@ import '../utils/format.dart';
 /// internet, une boutique dont l'abonnement est terminé depuis plus de
 /// 7 jours est bloquée, comme le fait le serveur.
 class EtatAbonnement {
-  EtatAbonnement({required this.statutServeur, this.fin, this.prixMensuel = 22000});
+  EtatAbonnement({required this.statutServeur, this.fin, this.prixMensuel = 6000});
   final String statutServeur; // trial, active, late, suspended
   final DateTime? fin;
   final int prixMensuel;
@@ -48,7 +48,7 @@ class EtatAbonnement {
           : EtatAbonnement(
               statutServeur: l.first['status'] as String? ?? 'trial',
               fin: DateTime.tryParse(l.first['current_period_end'] as String? ?? '')?.toLocal(),
-              prixMensuel: (l.first['monthly_price'] as int?) ?? 22000,
+              prixMensuel: (l.first['monthly_price'] as int?) ?? 6000,
             ));
 }
 

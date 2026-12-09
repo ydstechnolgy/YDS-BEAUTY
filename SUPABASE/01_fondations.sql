@@ -50,12 +50,12 @@ create table members (
   check (role = 'owner' or shop_id is not null)
 );
 
--- ---------- Abonnements : un par boutique, 22 000 FCFA / mois ----------
+-- ---------- Abonnements : un par boutique, 6 000 FCFA / mois ----------
 create table subscriptions (
   id                 uuid primary key default gen_random_uuid(),
   shop_id            uuid not null unique references shops(id) on delete cascade,
   status             subscription_status not null default 'trial',
-  monthly_price      integer not null default 22000,
+  monthly_price      integer not null default 6000,
   current_period_end timestamptz,
   created_at         timestamptz not null default now()
 );

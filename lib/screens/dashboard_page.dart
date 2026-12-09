@@ -56,7 +56,7 @@ class _DashboardPageState extends State<DashboardPage> {
                 ),
                 l['status'] as String?,
                 DateTime.tryParse(l['current_period_end'] as String? ?? '')?.toLocal(),
-                (l['monthly_price'] as int?) ?? 22000,
+                (l['monthly_price'] as int?) ?? 6000,
               ),
           ]);
 
@@ -939,7 +939,7 @@ class _BoutiqueDialogState extends State<_BoutiqueDialog> {
                     ),
                     child: Text(
                       'Chaque point de vente a son propre stock, sa caisse et ses ventes.\n'
-                      'Abonnement : ${fcfa(22000)} par mois, après 14 jours d\'essai gratuit.',
+                      'Abonnement : ${fcfa(6000)} par mois, après 14 jours d\'essai gratuit.',
                       style: TextStyle(color: NacreaColors.chocolat),
                     ),
                   ),

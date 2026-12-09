@@ -14,9 +14,6 @@ import '../produits/produits_page.dart';
 import 'paiement_dialog.dart';
 import 'recu_dialog.dart';
 
-/// Remise maximale qu'une employée peut accorder sans la patronne.
-const remiseMaxEmployeePourcent = 10;
-
 class CaissePage extends StatefulWidget {
   const CaissePage({super.key, required this.membre, required this.boutique});
   final Membre membre;
@@ -188,7 +185,6 @@ class _CaissePageState extends State<CaissePage> {
   }
 
   Future<void> _choisirRemise() async {
-    final patronne = widget.membre.estPatronne;
     final champ = TextEditingController();
     var enPourcent = true;
     final valeur = await showDialog<int>(
@@ -197,8 +193,6 @@ class _CaissePageState extends State<CaissePage> {
         builder: (ctx, setD) {
           final saisi = int.tryParse(champ.text) ?? 0;
           final montant = enPourcent ? (_sousTotal * saisi / 100).round() : saisi;
-          final pourcent = _sousTotal == 0 ? 0 : montant * 100 / _sousTotal;
-          final tropElevee = !patronne && pourcent > remiseMaxEmployeePourcent;
           return AlertDialog(
             backgroundColor: NacreaColors.surface,
             title: const Text('Remise sur la vente'),
@@ -230,21 +224,13 @@ class _CaissePageState extends State<CaissePage> {
                   ),
                   const SizedBox(height: 12),
                   Text('Remise : ${fcfa(montant)}', style: const TextStyle(fontWeight: FontWeight.w600)),
-                  if (tropElevee)
-                    Padding(
-                      padding: EdgeInsets.only(top: 8),
-                      child: Text(
-                        'Au-delà de $remiseMaxEmployeePourcent %, la remise doit être faite par la patronne.',
-                        style: TextStyle(color: NacreaColors.erreur),
-                      ),
-                    ),
                 ],
               ),
             ),
             actions: [
               TextButton(onPressed: () => Navigator.of(ctx).pop(0), child: const Text('Aucune remise')),
               TextButton(
-                onPressed: tropElevee || montant > _sousTotal ? null : () => Navigator.of(ctx).pop(montant),
+                onPressed: montant > _sousTotal ? null : () => Navigator.of(ctx).pop(montant),
                 child: const Text('Appliquer'),
               ),
             ],
