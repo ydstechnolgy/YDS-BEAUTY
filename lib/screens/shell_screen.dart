@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/produits_repo.dart';
 import '../services/erreurs.dart';
 import '../services/membre.dart';
+import '../services/mise_a_jour.dart';
 import '../theme/mode_affichage.dart';
 import '../theme/nacrea_theme.dart';
 import '../widgets/deconnexion.dart';
@@ -32,6 +33,14 @@ class _ShellScreenState extends State<ShellScreen> {
   Boutique? _boutique;
   // Une employée n'a pas d'Accueil : elle arrive directement sur la caisse.
   int _page = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) MiseAJour.verifier(context);
+    });
+  }
 
   static const _accueil =
       (cle: 'accueil', icone: Icons.space_dashboard_outlined, iconeActive: Icons.space_dashboard, titre: 'Accueil');

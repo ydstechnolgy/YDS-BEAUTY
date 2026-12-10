@@ -14,6 +14,10 @@ class NacreaConfig {
   /// Affiché aux patronnes dont l'abonnement est en retard ou suspendu.
   static const supportWhatsApp = '22879867879';
 
+  /// Numéro de version (ex. 1.0.17), fourni à la fabrication par --dart-define.
+  /// Vide pendant le développement : la vérification des mises à jour est alors ignorée.
+  static const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '');
+
   /// Jours de retard tolérés avant que la caisse soit bloquée (comme sur le serveur).
   static const joursDeGrace = 7;
 
