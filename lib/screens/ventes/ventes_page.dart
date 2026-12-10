@@ -10,6 +10,7 @@ import '../../utils/format.dart';
 import '../caisse/recu_dialog.dart';
 import '../caisse/session_caisse.dart';
 import 'retour_dialog.dart';
+import 'sorties_page.dart';
 import '../../data/caisse_repo.dart';
 
 /// Ventes d'une journée : totaux, répartition par paiement et liste des reçus.
@@ -209,6 +210,13 @@ class _VentesPageState extends State<VentesPage> {
                 runSpacing: 12,
                 children: [
                   Text('Ventes', style: NacreaTheme.titre(size: 36)),
+                  TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => SortiesPage(membre: widget.membre, boutique: widget.boutique),
+                    )),
+                    icon: const Icon(Icons.inventory_outlined, size: 18),
+                    label: const Text('Produits sortis'),
+                  ),
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
