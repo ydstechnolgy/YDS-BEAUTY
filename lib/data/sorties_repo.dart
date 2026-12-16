@@ -52,7 +52,7 @@ class SortiesRepo {
     // Ventes : prix × quantité, ramené au montant réellement payé (après remise du ticket).
     final vendus = await db.getAll(
       'SELECT i.product_id AS pid, pr.name, pr.brand, pr.variant_label, SUM(i.quantity) AS qte, '
-      'CAST(ROUND(SUM(i.quantity * i.unit_price * '
+      'CAST(ROUND(SUM((i.quantity * i.unit_price - i.discount) * '
       '(CASE WHEN s.subtotal > 0 THEN s.total * 1.0 / s.subtotal ELSE 1 END))) AS INTEGER) AS ca, '
       'SUM(i.quantity * i.cost_price) AS cout '
       'FROM sale_items i JOIN sales s ON s.id = i.sale_id JOIN products pr ON pr.id = i.product_id '
