@@ -82,14 +82,17 @@ class SortiesRepo {
     }
 
     final liste = [
-      for (final a in acc.values) LigneSortie(nom: a.nom, quantite: a.qte, chiffre: a.ca, cout: a.cout),
+      for (final a in acc.values)
+        if (a.qte != 0) LigneSortie(nom: a.nom, quantite: a.qte, chiffre: a.ca, cout: a.cout),
     ]..sort((x, y) => y.quantite.compareTo(x.quantite));
     return liste;
   }
 
   Future<List<TicketSortie>> tickets(DateTime debut, DateTime fin) async {
     final lignes = await db.getAll(
-      'SELECT s.ticket_number, s.created_at, s.total FROM sales s WHERE $_filtre ORDER BY s.created_at',
+      'SELECT s.ticket_number, s.created_at, '
+      '(s.total - (SELECT COALESCE(SUM(r.refund_amount), 0) FROM sale_returns r WHERE r.sale_id = s.id)) AS total '
+      'FROM sales s WHERE $_filtre ORDER BY s.created_at',
       _params(debut, fin),
     );
     return [
