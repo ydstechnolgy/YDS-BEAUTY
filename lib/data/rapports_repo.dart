@@ -39,7 +39,7 @@ class Rapport {
   });
 
   final int nbVentes;
-  final int chiffreAffaires; // total encaissé + à crédit, après remises
+  final int chiffreAffaires; // total encaissé + à crédit, après remises et retours remboursés
   final int remises;
   final int coutMarchandises; // prix d'achat des produits vendus
   final Map<String, int> depenses; // par catégorie
@@ -92,6 +92,11 @@ class RapportsRepo {
     final ventes = await db.get(
       'SELECT COUNT(*) AS n, COALESCE(SUM(s.total), 0) AS total, COALESCE(SUM(s.discount), 0) AS remises '
       'FROM sales s WHERE $filtreVentes',
+      p,
+    );
+    final retoursMontant = await db.get(
+      'SELECT COALESCE(SUM(r.refund_amount), 0) AS rembourse FROM sale_returns r JOIN sales s ON s.id = r.sale_id '
+      'WHERE $filtreVentes',
       p,
     );
     final cout = await db.get(
@@ -186,7 +191,7 @@ class RapportsRepo {
     final du = _entier(credits['du']);
     return Rapport(
       nbVentes: _entier(ventes['n']),
-      chiffreAffaires: _entier(ventes['total']),
+      chiffreAffaires: _entier(ventes['total']) - _entier(retoursMontant['rembourse']),
       remises: _entier(ventes['remises']),
       coutMarchandises: _entier(cout['cout']),
       depenses: {for (final l in depenses) l['category'] as String: _entier(l['total'])},

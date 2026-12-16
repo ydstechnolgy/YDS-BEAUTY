@@ -186,7 +186,7 @@ class _VentesPageState extends State<VentesPage> {
         final chargement = !snap.hasData && !snap.hasError;
         final ventes = snap.data ?? const <Vente>[];
         final valides = ventes.where((v) => !v.annulee).toList();
-        final ca = valides.fold(0, (s, v) => s + v.total);
+        final ca = valides.fold(0, (s, v) => s + v.total - v.rembourse);
         final parMoyen = <String, int>{};
         for (final v in valides) {
           for (final p in v.paiements.entries) {
